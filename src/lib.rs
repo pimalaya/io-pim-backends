@@ -1,0 +1,146 @@
+#![no_std]
+#![cfg_attr(docsrs, feature(doc_cfg))]
+
+//! # io-pim-backends
+//!
+//! The backends of the Pimalaya family as one enum, [`Backend`], each
+//! variant a binding's [endpoint](io_pim::endpoint::PimEndpoint) behind
+//! the feature of its name, every capability of io-pim delegated to the
+//! variant held. An application maps its configuration into
+//! [`PimBackends`](io_pim::backends::PimBackends) of [`Backend`] and runs
+//! the capabilities on its app through
+//! [`PimRun`](io_pim::run::PimRun) or
+//! [`PimRunAsync`](io_pim::run::PimRunAsync); [`BackendKind`] names the
+//! binding of a variant.
+
+use core::fmt;
+
+use io_pim::endpoint::PimEndpoint;
+#[cfg(not(all(
+    feature = "gmail",
+    feature = "imap",
+    feature = "jmap",
+    feature = "maildir",
+    feature = "mbox",
+    feature = "msgraph",
+    feature = "smtp",
+)))]
+use io_pim::endpoint::PimNone;
+
+#[cfg(feature = "gmail")]
+type Gmail = io_gmail::pim::GmailPimConfig;
+#[cfg(not(feature = "gmail"))]
+type Gmail = PimNone;
+#[cfg(feature = "imap")]
+type Imap = io_imap::pim::ImapPimConfig;
+#[cfg(not(feature = "imap"))]
+type Imap = PimNone;
+#[cfg(feature = "jmap")]
+type Jmap = io_jmap::pim::JmapPimConfig;
+#[cfg(not(feature = "jmap"))]
+type Jmap = PimNone;
+#[cfg(feature = "maildir")]
+type Maildir = io_maildir::pim::MaildirPimConfig;
+#[cfg(not(feature = "maildir"))]
+type Maildir = PimNone;
+#[cfg(feature = "mbox")]
+type Mbox = io_mbox::pim::MboxPimConfig;
+#[cfg(not(feature = "mbox"))]
+type Mbox = PimNone;
+#[cfg(feature = "msgraph")]
+type Msgraph = io_msgraph::pim::MsgraphPimConfig;
+#[cfg(not(feature = "msgraph"))]
+type Msgraph = PimNone;
+#[cfg(feature = "smtp")]
+type Smtp = io_smtp::pim::SmtpPimConfig;
+#[cfg(not(feature = "smtp"))]
+type Smtp = PimNone;
+
+io_pim::pim_backend! {
+    /// A backend of the family, one variant per binding feature.
+    pub enum Backend {
+        /// IMAP (RFC 9051).
+        #[cfg(feature = "imap")]
+        Imap(PimEndpoint<Imap>),
+        /// SMTP submission (RFC 5321).
+        #[cfg(feature = "smtp")]
+        Smtp(PimEndpoint<Smtp>),
+        /// JMAP for Mail (RFC 8621).
+        #[cfg(feature = "jmap")]
+        Jmap(PimEndpoint<Jmap>),
+        /// The Gmail API.
+        #[cfg(feature = "gmail")]
+        Gmail(PimEndpoint<Gmail>),
+        /// Microsoft Graph.
+        #[cfg(feature = "msgraph")]
+        Msgraph(PimEndpoint<Msgraph>),
+        /// A Maildir store.
+        #[cfg(feature = "maildir")]
+        Maildir(PimEndpoint<Maildir>),
+        /// An mbox file or spool.
+        #[cfg(feature = "mbox")]
+        Mbox(PimEndpoint<Mbox>),
+    }
+}
+
+impl Backend {
+    /// The binding of the variant.
+    pub fn kind(&self) -> BackendKind {
+        match self {
+            #[cfg(feature = "imap")]
+            Self::Imap(_) => BackendKind::Imap,
+            #[cfg(feature = "smtp")]
+            Self::Smtp(_) => BackendKind::Smtp,
+            #[cfg(feature = "jmap")]
+            Self::Jmap(_) => BackendKind::Jmap,
+            #[cfg(feature = "gmail")]
+            Self::Gmail(_) => BackendKind::Gmail,
+            #[cfg(feature = "msgraph")]
+            Self::Msgraph(_) => BackendKind::Msgraph,
+            #[cfg(feature = "maildir")]
+            Self::Maildir(_) => BackendKind::Maildir,
+            #[cfg(feature = "mbox")]
+            Self::Mbox(_) => BackendKind::Mbox,
+        }
+    }
+}
+
+/// The binding of a backend, named by [`fmt::Display`]: `imap`, `smtp`.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum BackendKind {
+    /// IMAP.
+    Imap,
+    /// SMTP.
+    Smtp,
+    /// JMAP.
+    Jmap,
+    /// Gmail.
+    Gmail,
+    /// Microsoft Graph.
+    Msgraph,
+    /// Maildir.
+    Maildir,
+    /// mbox.
+    Mbox,
+}
+
+impl BackendKind {
+    /// The name of the binding.
+    pub const fn name(self) -> &'static str {
+        match self {
+            Self::Imap => "imap",
+            Self::Smtp => "smtp",
+            Self::Jmap => "jmap",
+            Self::Gmail => "gmail",
+            Self::Msgraph => "msgraph",
+            Self::Maildir => "maildir",
+            Self::Mbox => "mbox",
+        }
+    }
+}
+
+impl fmt::Display for BackendKind {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(self.name())
+    }
+}

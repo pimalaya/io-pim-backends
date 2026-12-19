@@ -1,0 +1,76 @@
+[package]
+name = "io-pim-backends"
+description = "PIM backends library for Rust"
+version = "0.1.0"
+authors = ["Clément DOUIN (soywod) <pimalaya.org@posteo.net>"]
+rust-version = "1.89"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+categories = ["no-std", "email"]
+keywords = ["io-free", "no-std", "coroutine", "pim", "backend"]
+homepage = "https://pimalaya.org"
+documentation = "https://docs.rs/io-pim-backends/latest/io_pim_backends"
+repository = "https://github.com/pimalaya/io-pim-backends"
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[features]
+default = ["gmail", "imap", "jmap", "maildir", "mbox", "msgraph", "smtp"]
+gmail = ["dep:io-gmail"]
+imap = ["dep:io-imap"]
+jmap = ["dep:io-jmap"]
+maildir = ["dep:io-maildir"]
+mbox = ["dep:io-mbox"]
+msgraph = ["dep:io-msgraph"]
+smtp = ["dep:io-smtp"]
+
+[dev-dependencies]
+io-env-std = { version = "0.1", default-features = false }
+io-fs-std = { version = "0.1", default-features = false }
+io-mbox = { version = "0.2", default-features = false, features = ["std"] }
+io-net = { version = "0.1", default-features = false }
+io-net-std = { version = "0.1", default-features = false, features = ["rustls-ring"] }
+io-pim = { version = "0.1", default-features = false, features = ["std"] }
+io-process-std = { version = "0.1", default-features = false }
+io-random-std = { version = "0.1", default-features = false }
+io-time-std = { version = "0.1", default-features = false }
+secrecy = { version = "0.10", default-features = false }
+tokio = { version = "1", default-features = false, features = ["io-util", "net", "rt-multi-thread"] }
+
+[dependencies]
+io-free = { version = "0.1", default-features = false }
+io-gmail = { version = "0.10", default-features = false, features = ["pim"], optional = true }
+io-imap = { version = "0.12", default-features = false, features = ["pim"], optional = true }
+io-jmap = { version = "0.11.1", default-features = false, features = ["pim"], optional = true }
+io-maildir = { version = "0.5", default-features = false, features = ["pim"], optional = true }
+io-mbox = { version = "0.2", default-features = false, features = ["pim"], optional = true }
+io-msgraph = { version = "0.11.1", default-features = false, features = ["pim"], optional = true }
+io-pim = { version = "0.1", default-features = false }
+io-smtp = { version = "0.10", default-features = false, features = ["pim"], optional = true }
+
+[patch.crates-io]
+io-env.path = "../io-env"
+io-env-std.path = "../io-env-std"
+io-free = { git = "https://github.com/pimalaya/io-free", branch = "master" }
+io-fs = { git = "https://github.com/pimalaya/io-fs", branch = "master" }
+io-fs-std = { git = "https://github.com/pimalaya/io-fs-std", branch = "master" }
+io-gmail.path = "../io-gmail"
+io-http.path = "../io-http"
+io-imap.path = "../io-imap"
+io-jmap.path = "../io-jmap"
+io-maildir.path = "../io-maildir"
+io-mbox.path = "../io-mbox"
+io-msgraph.path = "../io-msgraph"
+io-net = { git = "https://github.com/pimalaya/io-net", branch = "master" }
+io-net-std = { git = "https://github.com/pimalaya/io-net-std", branch = "master" }
+io-pim.path = "../io-pim"
+io-process = { git = "https://github.com/pimalaya/io-process", branch = "master" }
+io-process-std = { git = "https://github.com/pimalaya/io-process-std", branch = "master" }
+io-random = { git = "https://github.com/pimalaya/io-random", branch = "master" }
+io-random-std = { git = "https://github.com/pimalaya/io-random-std", branch = "master" }
+io-smtp.path = "../io-smtp"
+io-socks = { git = "https://github.com/pimalaya/io-socks", branch = "master" }
+io-time.path = "../io-time"
+io-time-std.path = "../io-time-std"
