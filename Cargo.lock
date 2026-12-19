@@ -596,6 +596,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "io-notify"
+version = "0.1.0"
+source = "git+https://github.com/pimalaya/io-notify?branch=master#26bf3c5077d94aba748b9f3aab12fe59d2a7c364"
+dependencies = [
+ "io-free",
+]
+
+[[package]]
 name = "io-pim"
 version = "0.1.0"
 dependencies = [
@@ -604,6 +612,7 @@ dependencies = [
  "io-process",
  "io-sasl",
  "mime-rs",
+ "pimalaya-config",
  "secrecy",
 ]
 
@@ -627,6 +636,7 @@ dependencies = [
  "io-random-std",
  "io-smtp",
  "io-time-std",
+ "pimalaya-config",
  "secrecy",
  "tokio",
 ]
@@ -904,6 +914,21 @@ name = "percent-encoding"
 version = "2.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
+
+[[package]]
+name = "pimalaya-config"
+version = "0.6.0"
+source = "git+https://github.com/pimalaya/config?branch=coroutine-v2#34a32133b2e612f7259f2757c549dab4cca665c6"
+dependencies = [
+ "io-env",
+ "io-free",
+ "io-fs",
+ "io-notify",
+ "io-process",
+ "log",
+ "secrecy",
+ "serde",
+]
 
 [[package]]
 name = "pin-project-lite"

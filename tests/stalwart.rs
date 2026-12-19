@@ -28,7 +28,7 @@ use io_net_std::view::NetView;
 use io_pim::{
     backends::PimBackends,
     client::PimClient,
-    endpoint::{PimEndpoint, PimSecret},
+    endpoint::PimEndpoint,
     mail::{envelope::PimEnvelopeListParams, flag::PimFlag, message::PimMessageAddParams},
     pool::PimPool,
     run::{PimRun, PimRunAsync, PimSent},
@@ -40,6 +40,7 @@ use io_smtp::{
     pim::SmtpPimConfig, rfc5321::ehlo_domain::SmtpEhloDomain,
     session::transport::SmtpSessionTransport,
 };
+use pimalaya_config::{command::CommandConfig, secret::Secret};
 use secrecy::SecretString;
 
 /// The address of the user tests/stalwart.sh provisions.
@@ -319,9 +320,10 @@ fn imap() -> ImapPimConfig {
 }
 
 /// The password printed by a command logging each run to `log`.
-fn counted(log: &Path) -> PimSecret {
+fn counted(log: &Path) -> Secret {
     let log = log.display();
-    PimSecret::Command(format!("echo run >> '{log}'; printf %s '{PASSWORD}'"))
+    let line = format!("echo run >> '{log}'; printf %s '{PASSWORD}'");
+    Secret::Command(CommandConfig::Shell(line))
 }
 
 /// How many times the command of [`counted`] ran.
@@ -341,7 +343,7 @@ fn backends(log: &Path) -> PimBackends<Backend> {
         session: Default::default(),
         sasl: sasl(),
     };
-    let raw = PimSecret::Raw(SecretString::from(PASSWORD));
+    let raw = Secret::Raw(SecretString::from(PASSWORD));
 
     let mut backends = PimBackends::new();
     let imap = PimEndpoint::new(imap(), Some(counted(log)));

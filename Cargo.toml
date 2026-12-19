@@ -36,6 +36,7 @@ io-pim = { version = "0.1", default-features = false, features = ["std"] }
 io-process-std = { version = "0.1", default-features = false }
 io-random-std = { version = "0.1", default-features = false }
 io-time-std = { version = "0.1", default-features = false }
+pimalaya-config = { version = "0.6", default-features = false }
 secrecy = { version = "0.10", default-features = false }
 tokio = { version = "1", default-features = false, features = ["io-util", "net", "rt-multi-thread"] }
 
@@ -64,6 +65,7 @@ io-maildir.path = "../io-maildir"
 io-mbox.path = "../io-mbox"
 io-msgraph.path = "../io-msgraph"
 io-net = { git = "https://github.com/pimalaya/io-net", branch = "master" }
+io-notify = { git = "https://github.com/pimalaya/io-notify", branch = "master" }
 io-net-std = { git = "https://github.com/pimalaya/io-net-std", branch = "master" }
 io-pim.path = "../io-pim"
 io-process = { git = "https://github.com/pimalaya/io-process", branch = "master" }
@@ -74,3 +76,4 @@ io-smtp.path = "../io-smtp"
 io-socks = { git = "https://github.com/pimalaya/io-socks", branch = "master" }
 io-time.path = "../io-time"
 io-time-std.path = "../io-time-std"
+pimalaya-config = { git = "https://github.com/pimalaya/config", branch = "coroutine-v2" }
