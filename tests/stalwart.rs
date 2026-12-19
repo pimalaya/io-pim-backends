@@ -60,40 +60,6 @@ mod files {
     pub use io_mbox::lock::host::{Module, Slot};
 }
 
-/// The search module the Maildir envelope search asks: every message a
-/// hit.
-mod search {
-    use io_free::{
-        app::{self, Serve},
-        buffer::HostBuffers,
-        pump::Answer,
-        vocab::Yields,
-    };
-    use io_pim::mail::search::{PimSearchMatch, PimSearchMatchParams};
-
-    /// Answers every message a hit.
-    #[derive(Default)]
-    pub struct AllHost;
-
-    impl app::Module<'_> for AllHost {
-        type Vocab = PimSearchMatch;
-        type View = ();
-
-        fn new((): ()) -> Self {
-            Self
-        }
-    }
-
-    impl<V: Yields<PimSearchMatch>> Serve<PimSearchMatch, V> for AllHost {
-        fn serve<B: HostBuffers>(&mut self, _: PimSearchMatchParams, answer: Answer<'_, V, B>) {
-            answer.reply(V::reply(true));
-        }
-    }
-
-    pub type Module<'a> = AllHost;
-    pub type Slot = PimSearchMatch;
-}
-
 /// A blocking module answering on an async app, and a TCP module on
 /// tokio.
 mod host_tokio {
@@ -250,7 +216,6 @@ app! {
     process: io_process_std;
     random: io_random_std;
     time: io_time_std;
-    search: crate::search;
 }
 
 /// The configuration of the App: the net view alone.
