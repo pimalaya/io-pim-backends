@@ -12,6 +12,11 @@
 //! [`PimRun`](io_pim::run::PimRun) or
 //! [`PimRunAsync`](io_pim::run::PimRunAsync); [`BackendKind`] names the
 //! binding of a variant.
+//!
+//! The pimdir backend reads and writes a local store through SQLite and
+//! the filesystem, blocking inside its futures: an async application runs
+//! its capabilities on a thread of its own (`spawn_blocking`). It needs
+//! std, so it is not on by default.
 
 use core::fmt;
 
@@ -23,6 +28,7 @@ use io_pim::endpoint::PimEndpoint;
     feature = "maildir",
     feature = "mbox",
     feature = "msgraph",
+    feature = "pimdir",
     feature = "smtp",
 )))]
 use io_pim::endpoint::PimNone;
@@ -51,6 +57,10 @@ type Mbox = PimNone;
 type Msgraph = io_msgraph::pim::MsgraphPimConfig;
 #[cfg(not(feature = "msgraph"))]
 type Msgraph = PimNone;
+#[cfg(feature = "pimdir")]
+type Pimdir = io_pimdir::client::pim::PimdirPimConfig;
+#[cfg(not(feature = "pimdir"))]
+type Pimdir = PimNone;
 #[cfg(feature = "smtp")]
 type Smtp = io_smtp::pim::SmtpPimConfig;
 #[cfg(not(feature = "smtp"))]
@@ -80,6 +90,9 @@ io_pim::pim_backend! {
         /// An mbox file or spool.
         #[cfg(feature = "mbox")]
         Mbox(PimEndpoint<Mbox>),
+        /// A pimdir store, blocking inside its futures.
+        #[cfg(feature = "pimdir")]
+        Pimdir(PimEndpoint<Pimdir>),
     }
 }
 
@@ -101,6 +114,8 @@ impl Backend {
             Self::Maildir(_) => BackendKind::Maildir,
             #[cfg(feature = "mbox")]
             Self::Mbox(_) => BackendKind::Mbox,
+            #[cfg(feature = "pimdir")]
+            Self::Pimdir(_) => BackendKind::Pimdir,
         }
     }
 }
@@ -122,6 +137,8 @@ pub enum BackendKind {
     Maildir,
     /// mbox.
     Mbox,
+    /// pimdir.
+    Pimdir,
 }
 
 impl BackendKind {
@@ -135,6 +152,7 @@ impl BackendKind {
             Self::Msgraph => "msgraph",
             Self::Maildir => "maildir",
             Self::Mbox => "mbox",
+            Self::Pimdir => "pimdir",
         }
     }
 }
