@@ -10,12 +10,21 @@ The family's bindings as one enum of io-pim endpoints.
 
 ### Requirement: One variant per binding, behind its feature
 
-`Backend` SHALL hold one variant per binding (`Imap`, `Smtp`, `Jmap`, `Gmail`, `Msgraph`, `Maildir`, `Mbox`, `Pimdir`), each an io-pim `PimEndpoint` of the binding's configuration, compiled with the feature of the binding's name. Every feature but `pimdir` SHALL be on by default: the default build stays `no_std`, and `pimdir` needs std. A build leaving a binding out SHALL still compile, its variant gone.
+`Backend` SHALL hold one variant per binding (`Imap`, `Jmap`, `Gmail`, `Msgraph`, `Maildir`, `Mbox`, `Pimdir`, `Smtp`, `Sieve`), each an io-pim `PimEndpoint` of the binding's configuration, compiled with the feature of the binding's name. Every feature but `pimdir` SHALL be on by default: the default build stays `no_std`, and `pimdir` needs std. A build leaving a binding out SHALL still compile, its variant gone; a build turning no binding on SHALL hold no `Backend`, only `BackendKind`.
 
 #### Scenario: A build with IMAP alone
 - GIVEN the crate built with `--no-default-features --features imap`
 - WHEN an application declares `Backend::Imap`
 - THEN it builds and depends on no other binding
+
+### Requirement: The ManageSieve backend serves nothing
+
+`Backend::Sieve` SHALL hold a `PimEndpoint<ManagesievePimConfig>` (io-managesieve's `pim`), whose session opens, keeps alive (NOOP) and closes (LOGOUT) as the other network backends' do, and which declares no capability: a router never picks it, and an application lends its session to its ManageSieve commands (`PimEndpoint::session_mut`).
+
+#### Scenario: An account with IMAP and ManageSieve
+- GIVEN backends IMAP then ManageSieve
+- WHEN envelopes are listed
+- THEN IMAP serves the list and no ManageSieve session opens
 
 ### Requirement: The pimdir backend blocks
 
@@ -42,9 +51,9 @@ The family's bindings as one enum of io-pim endpoints.
 
 ### Requirement: The kind of a backend
 
-`Backend::kind` SHALL name the binding of the variant held as a `BackendKind`, whose `name` and `Display` give the feature's name.
+`Backend::kind` SHALL name the binding of the variant held as a `BackendKind`, whose `name` and `Display` give the feature's name and `FromStr` reads it back, refusing any other name with `BackendKindParseError`. `BackendKind::ALL` SHALL list every kind, compiled in or not, and `BackendKind::COMPILED` those whose feature the build turns on, both in the order of the enum: `imap`, `jmap`, `gmail`, `msgraph`, `maildir`, `mbox`, `pimdir`, `smtp`, `sieve`.
 
 #### Scenario: An SMTP backend
 - GIVEN `Backend::Smtp`
 - WHEN its kind is displayed
-- THEN it reads `smtp`
+- THEN it reads `smtp`, which reads back as `BackendKind::Smtp`

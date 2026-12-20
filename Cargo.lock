@@ -619,6 +619,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "io-managesieve"
+version = "0.6.0"
+source = "git+https://github.com/pimalaya/io-managesieve?branch=coroutine-v2#fdc0bd86eb2da44e2140e043a021e88159c69a7b"
+dependencies = [
+ "base64",
+ "io-free",
+ "io-net",
+ "io-pim",
+ "io-random",
+ "io-sasl",
+ "log",
+ "secrecy",
+]
+
+[[package]]
 name = "io-mbox"
 version = "0.2.0"
 source = "git+https://github.com/pimalaya/io-mbox?branch=coroutine-v2#7c67925f25fbb14f53b53952b11521c085f4d09f"
@@ -713,6 +728,7 @@ dependencies = [
  "io-imap",
  "io-jmap",
  "io-maildir",
+ "io-managesieve",
  "io-mbox",
  "io-msgraph",
  "io-net",
@@ -799,6 +815,7 @@ dependencies = [
  "log",
  "pbkdf2",
  "secrecy",
+ "sha1",
  "sha2",
  "thiserror",
  "unicode-normalization",
@@ -1394,6 +1411,17 @@ dependencies = [
  "serde",
  "serde_core",
  "zmij",
+]
+
+[[package]]
+name = "sha1"
+version = "0.11.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "aacc4cc499359472b4abe1bf11d0b12e688af9a805fa5e3016f9a386dc2d0214"
+dependencies = [
+ "cfg-if",
+ "cpufeatures",
+ "digest",
 ]
 
 [[package]]
