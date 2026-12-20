@@ -10,12 +10,21 @@ The family's bindings as one enum of io-pim endpoints.
 
 ### Requirement: One variant per binding, behind its feature
 
-`Backend` SHALL hold one variant per binding (`Imap`, `Smtp`, `Jmap`, `Gmail`, `Msgraph`, `Maildir`, `Mbox`), each an io-pim `PimEndpoint` of the binding's configuration, compiled with the feature of the binding's name; every feature SHALL be on by default. A build leaving a binding out SHALL still compile, its variant gone.
+`Backend` SHALL hold one variant per binding (`Imap`, `Smtp`, `Jmap`, `Gmail`, `Msgraph`, `Maildir`, `Mbox`, `Pimdir`), each an io-pim `PimEndpoint` of the binding's configuration, compiled with the feature of the binding's name. Every feature but `pimdir` SHALL be on by default: the default build stays `no_std`, and `pimdir` needs std. A build leaving a binding out SHALL still compile, its variant gone.
 
 #### Scenario: A build with IMAP alone
 - GIVEN the crate built with `--no-default-features --features imap`
 - WHEN an application declares `Backend::Imap`
 - THEN it builds and depends on no other binding
+
+### Requirement: The pimdir backend blocks
+
+`Backend::Pimdir` SHALL hold a `PimEndpoint<PimdirPimConfig>` (io-pimdir's `client::pim`, features `client` and `pim`), a local store read and written through SQLite and the filesystem. Its capabilities SHALL block inside their futures: an async application runs them on a thread of its own (`spawn_blocking`).
+
+#### Scenario: A default build
+- GIVEN the crate built with its default features
+- WHEN an application matches on `Backend`
+- THEN it holds no `Pimdir` variant and depends on no io-pimdir
 
 ### Requirement: Every capability delegated
 
