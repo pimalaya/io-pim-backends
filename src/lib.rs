@@ -2,6 +2,7 @@
 #![cfg_attr(docsrs, feature(doc_cfg))]
 #![cfg_attr(
     not(any(
+        feature = "carddav",
         feature = "gmail",
         feature = "imap",
         feature = "jmap",
@@ -32,6 +33,10 @@
 //! its capabilities on a thread of its own (`spawn_blocking`). It needs
 //! std, so it is not on by default.
 //!
+//! The CardDAV backend serves the address books and the cards of an
+//! account and no mail. It is not on by default, an application of mail
+//! having no use for it.
+//!
 //! The ManageSieve backend serves no capability: a router never picks it,
 //! and an application lends its session to the ManageSieve commands.
 //!
@@ -41,6 +46,7 @@
 use core::{error::Error, fmt, str::FromStr};
 
 #[cfg(any(
+    feature = "carddav",
     feature = "gmail",
     feature = "imap",
     feature = "jmap",
@@ -53,6 +59,7 @@ use core::{error::Error, fmt, str::FromStr};
 ))]
 use io_pim::endpoint::PimEndpoint;
 #[cfg(not(all(
+    feature = "carddav",
     feature = "gmail",
     feature = "imap",
     feature = "jmap",
@@ -65,6 +72,10 @@ use io_pim::endpoint::PimEndpoint;
 )))]
 use io_pim::endpoint::PimNone;
 
+#[cfg(feature = "carddav")]
+type Carddav = io_webdav::pim::carddav::CarddavPimConfig;
+#[cfg(not(feature = "carddav"))]
+type Carddav = PimNone;
 #[cfg(feature = "gmail")]
 type Gmail = io_gmail::pim::GmailPimConfig;
 #[cfg(not(feature = "gmail"))]
@@ -103,6 +114,7 @@ type Smtp = io_smtp::pim::SmtpPimConfig;
 type Smtp = PimNone;
 
 #[cfg(any(
+    feature = "carddav",
     feature = "gmail",
     feature = "imap",
     feature = "jmap",
@@ -131,6 +143,9 @@ io_pim::pim_backend! {
         /// Microsoft Graph.
         #[cfg(feature = "msgraph")]
         Msgraph(PimEndpoint<Msgraph>),
+        /// CardDAV (RFC 6352), serving contacts alone.
+        #[cfg(feature = "carddav")]
+        Carddav(PimEndpoint<Carddav>: contact),
         /// A Maildir store.
         #[cfg(feature = "maildir")]
         Maildir(PimEndpoint<Maildir>),
@@ -147,6 +162,7 @@ io_pim::pim_backend! {
 }
 
 #[cfg(any(
+    feature = "carddav",
     feature = "gmail",
     feature = "imap",
     feature = "jmap",
@@ -171,6 +187,8 @@ impl Backend {
             Self::Gmail(_) => BackendKind::Gmail,
             #[cfg(feature = "msgraph")]
             Self::Msgraph(_) => BackendKind::Msgraph,
+            #[cfg(feature = "carddav")]
+            Self::Carddav(_) => BackendKind::Carddav,
             #[cfg(feature = "maildir")]
             Self::Maildir(_) => BackendKind::Maildir,
             #[cfg(feature = "mbox")]
@@ -207,6 +225,8 @@ pub enum BackendKind {
     Gmail,
     /// Microsoft Graph.
     Msgraph,
+    /// CardDAV.
+    Carddav,
     /// Maildir.
     Maildir,
     /// mbox.
@@ -226,6 +246,7 @@ impl BackendKind {
         Self::Jmap,
         Self::Gmail,
         Self::Msgraph,
+        Self::Carddav,
         Self::Maildir,
         Self::Mbox,
         Self::Pimdir,
@@ -244,6 +265,8 @@ impl BackendKind {
         Self::Gmail,
         #[cfg(feature = "msgraph")]
         Self::Msgraph,
+        #[cfg(feature = "carddav")]
+        Self::Carddav,
         #[cfg(feature = "maildir")]
         Self::Maildir,
         #[cfg(feature = "mbox")]
@@ -263,6 +286,7 @@ impl BackendKind {
             Self::Jmap => "jmap",
             Self::Gmail => "gmail",
             Self::Msgraph => "msgraph",
+            Self::Carddav => "carddav",
             Self::Maildir => "maildir",
             Self::Mbox => "mbox",
             Self::Pimdir => "pimdir",
@@ -292,6 +316,9 @@ impl FromStr for BackendKind {
 
 #[cfg(test)]
 mod tests {
+    #[cfg(feature = "carddav")]
+    extern crate alloc;
+
     use crate::*;
 
     /// Every binding reads back from its name, and only those names.
@@ -304,5 +331,31 @@ mod tests {
 
         assert_eq!(Err(BackendKindParseError), "auto".parse::<BackendKind>());
         assert_eq!(Err(BackendKindParseError), "IMAP".parse::<BackendKind>());
+    }
+
+    /// A contacts backend serves contacts alone, whatever the binding of
+    /// the enum serves beside.
+    #[cfg(feature = "carddav")]
+    #[test]
+    fn a_carddav_backend_serves_contacts_and_no_mail() {
+        use alloc::{string::String, vec::Vec};
+
+        use io_pim::{capability::PimCapability, endpoint::PimSupports};
+        use io_webdav::pim::{WebdavPimAuth, WebdavPimRoot, carddav::CarddavPimConfig};
+
+        let config = CarddavPimConfig {
+            root: WebdavPimRoot::Server(String::from("dav.example.org")),
+            alpn: Vec::new(),
+            auth: WebdavPimAuth::None,
+            profile: Default::default(),
+            warn: |_| {},
+        };
+        let backend = Backend::Carddav(PimEndpoint::new(config, None));
+
+        assert_eq!(BackendKind::Carddav, backend.kind());
+        assert!(backend.supports(PimCapability::CardList));
+        assert!(!backend.supports(PimCapability::CardSearch));
+        assert!(!backend.supports(PimCapability::MailboxList));
+        assert!(BackendKind::COMPILED.contains(&BackendKind::Carddav));
     }
 }

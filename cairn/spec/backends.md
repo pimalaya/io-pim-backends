@@ -10,7 +10,7 @@ The family's bindings as one enum of io-pim endpoints.
 
 ### Requirement: One variant per binding, behind its feature
 
-`Backend` SHALL hold one variant per binding (`Imap`, `Jmap`, `Gmail`, `Msgraph`, `Maildir`, `Mbox`, `Pimdir`, `Smtp`, `Sieve`), each an io-pim `PimEndpoint` of the binding's configuration, compiled with the feature of the binding's name. Every feature but `pimdir` SHALL be on by default: the default build stays `no_std`, and `pimdir` needs std. A build leaving a binding out SHALL still compile, its variant gone; a build turning no binding on SHALL hold no `Backend`, only `BackendKind`.
+`Backend` SHALL hold one variant per binding (`Imap`, `Jmap`, `Gmail`, `Msgraph`, `Carddav`, `Maildir`, `Mbox`, `Pimdir`, `Smtp`, `Sieve`), each an io-pim `PimEndpoint` of the binding's configuration, compiled with the feature of the binding's name. Every feature but `pimdir` and `carddav` SHALL be on by default: the default build stays `no_std` and serves mail, where `pimdir` needs std and `carddav` serves contacts alone. A build leaving a binding out SHALL still compile, its variant gone; a build turning no binding on SHALL hold no `Backend`, only `BackendKind`.
 
 #### Scenario: A build with IMAP alone
 - GIVEN the crate built with `--no-default-features --features imap`
@@ -25,6 +25,15 @@ The family's bindings as one enum of io-pim endpoints.
 - GIVEN backends IMAP then ManageSieve
 - WHEN envelopes are listed
 - THEN IMAP serves the list and no ManageSieve session opens
+
+### Requirement: The CardDAV backend serves contacts alone
+
+`Backend::Carddav` SHALL hold a `PimEndpoint<CarddavPimConfig>` (io-webdav's `pim::carddav`), its variant delegating the contact capabilities alone. It needs a random source of its host beside the network, to name the cards it adds.
+
+#### Scenario: Mail beside contacts
+- GIVEN backends CardDAV then IMAP
+- WHEN envelopes are listed
+- THEN IMAP serves the list and no CardDAV session opens
 
 ### Requirement: The pimdir backend blocks
 
@@ -51,7 +60,7 @@ The family's bindings as one enum of io-pim endpoints.
 
 ### Requirement: The kind of a backend
 
-`Backend::kind` SHALL name the binding of the variant held as a `BackendKind`, whose `name` and `Display` give the feature's name and `FromStr` reads it back, refusing any other name with `BackendKindParseError`. `BackendKind::ALL` SHALL list every kind, compiled in or not, and `BackendKind::COMPILED` those whose feature the build turns on, both in the order of the enum: `imap`, `jmap`, `gmail`, `msgraph`, `maildir`, `mbox`, `pimdir`, `smtp`, `sieve`.
+`Backend::kind` SHALL name the binding of the variant held as a `BackendKind`, whose `name` and `Display` give the feature's name and `FromStr` reads it back, refusing any other name with `BackendKindParseError`. `BackendKind::ALL` SHALL list every kind, compiled in or not, and `BackendKind::COMPILED` those whose feature the build turns on, both in the order of the enum: `imap`, `jmap`, `gmail`, `msgraph`, `carddav`, `maildir`, `mbox`, `pimdir`, `smtp`, `sieve`.
 
 #### Scenario: An SMTP backend
 - GIVEN `Backend::Smtp`
