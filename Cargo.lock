@@ -765,6 +765,7 @@ dependencies = [
  "io-random-std",
  "io-smtp",
  "io-time-std",
+ "io-vdir",
  "io-webdav",
  "pimalaya-config",
  "secrecy",
@@ -885,6 +886,18 @@ dependencies = [
  "io-free",
  "io-time",
  "log",
+]
+
+[[package]]
+name = "io-vdir"
+version = "0.3.0"
+dependencies = [
+ "io-free",
+ "io-fs",
+ "io-pim",
+ "io-random",
+ "log",
+ "secrecy",
 ]
 
 [[package]]

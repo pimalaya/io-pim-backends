@@ -30,6 +30,7 @@ msgraph = ["dep:io-msgraph"]
 pimdir = ["dep:io-pimdir"]
 sieve = ["dep:io-managesieve"]
 smtp = ["dep:io-smtp"]
+vdir = ["dep:io-vdir"]
 
 [dev-dependencies]
 io-env-std = { version = "0.1", default-features = false }
@@ -59,6 +60,7 @@ io-msgraph = { version = "0.11.1", default-features = false, features = ["pim"],
 io-pim = { version = "0.1", default-features = false }
 io-pimdir = { version = "1.0.0", default-features = false, features = ["client", "pim"], optional = true }
 io-smtp = { version = "0.10", default-features = false, features = ["pim"], optional = true }
+io-vdir = { version = "0.3", default-features = false, features = ["pim"], optional = true }
 io-webdav = { version = "0.14", default-features = false, features = ["pim"], optional = true }
 
 [patch.crates-io]
@@ -89,5 +91,6 @@ io-smtp = { path = "../io-smtp" }
 io-socks = { path = "../io-socks" }
 io-time = { path = "../io-time" }
 io-time-std = { path = "../io-time-std" }
+io-vdir = { path = "../io-vdir" }
 io-webdav = { path = "../io-webdav" }
 pimalaya-config = { path = "../config" }
