@@ -2,6 +2,7 @@
 #![cfg_attr(docsrs, feature(doc_cfg))]
 #![cfg_attr(
     not(any(
+        feature = "caldav",
         feature = "carddav",
         feature = "gmail",
         feature = "imap",
@@ -33,6 +34,8 @@
 //! its capabilities on a thread of its own (`spawn_blocking`). It needs
 //! std, so it is not on by default.
 //!
+//! The CalDAV backend serves calendars alone, and is not on by default.
+//!
 //! The CardDAV backend serves the address books and the cards of an
 //! account and no mail. It is not on by default, an application of mail
 //! having no use for it.
@@ -46,6 +49,7 @@
 use core::{error::Error, fmt, str::FromStr};
 
 #[cfg(any(
+    feature = "caldav",
     feature = "carddav",
     feature = "gmail",
     feature = "imap",
@@ -59,6 +63,7 @@ use core::{error::Error, fmt, str::FromStr};
 ))]
 use io_pim::endpoint::PimEndpoint;
 #[cfg(not(all(
+    feature = "caldav",
     feature = "carddav",
     feature = "gmail",
     feature = "imap",
@@ -72,6 +77,10 @@ use io_pim::endpoint::PimEndpoint;
 )))]
 use io_pim::endpoint::PimNone;
 
+#[cfg(feature = "caldav")]
+type Caldav = io_webdav::pim::caldav::CaldavPimConfig;
+#[cfg(not(feature = "caldav"))]
+type Caldav = PimNone;
 #[cfg(feature = "carddav")]
 type Carddav = io_webdav::pim::carddav::CarddavPimConfig;
 #[cfg(not(feature = "carddav"))]
@@ -114,6 +123,7 @@ type Smtp = io_smtp::pim::SmtpPimConfig;
 type Smtp = PimNone;
 
 #[cfg(any(
+    feature = "caldav",
     feature = "carddav",
     feature = "gmail",
     feature = "imap",
@@ -143,6 +153,9 @@ io_pim::pim_backend! {
         /// Microsoft Graph.
         #[cfg(feature = "msgraph")]
         Msgraph(PimEndpoint<Msgraph>),
+        /// CalDAV (RFC 4791), serving calendars alone.
+        #[cfg(feature = "caldav")]
+        Caldav(PimEndpoint<Caldav>: calendar),
         /// CardDAV (RFC 6352), serving contacts alone.
         #[cfg(feature = "carddav")]
         Carddav(PimEndpoint<Carddav>: contact),
@@ -162,6 +175,7 @@ io_pim::pim_backend! {
 }
 
 #[cfg(any(
+    feature = "caldav",
     feature = "carddav",
     feature = "gmail",
     feature = "imap",
@@ -187,6 +201,8 @@ impl Backend {
             Self::Gmail(_) => BackendKind::Gmail,
             #[cfg(feature = "msgraph")]
             Self::Msgraph(_) => BackendKind::Msgraph,
+            #[cfg(feature = "caldav")]
+            Self::Caldav(_) => BackendKind::Caldav,
             #[cfg(feature = "carddav")]
             Self::Carddav(_) => BackendKind::Carddav,
             #[cfg(feature = "maildir")]
@@ -225,6 +241,8 @@ pub enum BackendKind {
     Gmail,
     /// Microsoft Graph.
     Msgraph,
+    /// CalDAV.
+    Caldav,
     /// CardDAV.
     Carddav,
     /// Maildir.
@@ -246,6 +264,7 @@ impl BackendKind {
         Self::Jmap,
         Self::Gmail,
         Self::Msgraph,
+        Self::Caldav,
         Self::Carddav,
         Self::Maildir,
         Self::Mbox,
@@ -265,6 +284,8 @@ impl BackendKind {
         Self::Gmail,
         #[cfg(feature = "msgraph")]
         Self::Msgraph,
+        #[cfg(feature = "caldav")]
+        Self::Caldav,
         #[cfg(feature = "carddav")]
         Self::Carddav,
         #[cfg(feature = "maildir")]
@@ -286,6 +307,7 @@ impl BackendKind {
             Self::Jmap => "jmap",
             Self::Gmail => "gmail",
             Self::Msgraph => "msgraph",
+            Self::Caldav => "caldav",
             Self::Carddav => "carddav",
             Self::Maildir => "maildir",
             Self::Mbox => "mbox",

@@ -18,6 +18,7 @@ rustdoc-args = ["--cfg", "docsrs"]
 
 [features]
 default = ["gmail", "imap", "jmap", "maildir", "mbox", "msgraph", "sieve", "smtp"]
+caldav = ["dep:io-webdav"]
 carddav = ["dep:io-webdav"]
 gmail = ["dep:io-gmail"]
 imap = ["dep:io-imap"]
