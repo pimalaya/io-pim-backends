@@ -168,7 +168,7 @@ io_pim::pim_backend! {
         Smtp(PimEndpoint<Smtp>),
         /// JMAP (RFC 8620).
         #[cfg(feature = "jmap")]
-        Jmap(PimEndpoint<Jmap>: mail contact),
+        Jmap(PimEndpoint<Jmap>: mail contact calendar),
         /// The Gmail API.
         #[cfg(feature = "gmail")]
         Gmail(PimEndpoint<Gmail>),
