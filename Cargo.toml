@@ -20,6 +20,7 @@ rustdoc-args = ["--cfg", "docsrs"]
 default = ["gmail", "imap", "jmap", "maildir", "mbox", "msgraph", "sieve", "smtp"]
 caldav = ["dep:io-webdav"]
 carddav = ["dep:io-webdav"]
+gcal = ["dep:io-gcal"]
 gmail = ["dep:io-gmail"]
 gpeople = ["dep:io-gpeople"]
 imap = ["dep:io-imap"]
@@ -49,6 +50,7 @@ tokio = { version = "1", default-features = false, features = ["io-util", "net",
 
 [dependencies]
 io-free = { version = "0.1", default-features = false }
+io-gcal = { version = "0.6.0", default-features = false, features = ["pim"], optional = true }
 io-gmail = { version = "0.10", default-features = false, features = ["pim"], optional = true }
 io-gpeople = { version = "0.9.1", default-features = false, features = ["pim"], optional = true }
 io-imap = { version = "0.12", default-features = false, features = ["pim"], optional = true }
@@ -69,6 +71,7 @@ io-env-std = { path = "../io-env-std" }
 io-free = { path = "../io-free" }
 io-fs = { path = "../io-fs" }
 io-fs-std = { path = "../io-fs-std" }
+io-gcal = { path = "../io-gcal" }
 io-gmail = { path = "../io-gmail" }
 io-gpeople = { path = "../io-gpeople" }
 io-http = { path = "../io-http" }

@@ -5,6 +5,7 @@
         feature = "caldav",
         feature = "gpeople",
         feature = "vdir",
+        feature = "gcal",
         feature = "carddav",
         feature = "gmail",
         feature = "imap",
@@ -37,8 +38,8 @@
 //! std, so it is not on by default.
 //!
 //! The CardDAV and Google People backends serve contacts alone, the CalDAV
-//! one calendars alone, the vdir one both. None is on by default, an
-//! application of mail having no use for them.
+//! and Google Calendar ones calendars alone, the vdir one both. None is on
+//! by default, an application of mail having no use for them.
 //!
 //! The ManageSieve backend serves no capability: a router never picks it,
 //! and an application lends its session to the ManageSieve commands.
@@ -52,6 +53,7 @@ use core::{error::Error, fmt, str::FromStr};
     feature = "caldav",
     feature = "gpeople",
     feature = "vdir",
+    feature = "gcal",
     feature = "carddav",
     feature = "gmail",
     feature = "imap",
@@ -68,6 +70,7 @@ use io_pim::endpoint::PimEndpoint;
     feature = "caldav",
     feature = "gpeople",
     feature = "vdir",
+    feature = "gcal",
     feature = "carddav",
     feature = "gmail",
     feature = "imap",
@@ -93,6 +96,10 @@ type Gpeople = PimNone;
 type Vdir = io_vdir::pim::VdirPimConfig;
 #[cfg(not(feature = "vdir"))]
 type Vdir = PimNone;
+#[cfg(feature = "gcal")]
+type Gcal = io_gcal::pim::GcalPimConfig;
+#[cfg(not(feature = "gcal"))]
+type Gcal = PimNone;
 #[cfg(feature = "carddav")]
 type Carddav = io_webdav::pim::carddav::CarddavPimConfig;
 #[cfg(not(feature = "carddav"))]
@@ -138,6 +145,7 @@ type Smtp = PimNone;
     feature = "caldav",
     feature = "gpeople",
     feature = "vdir",
+    feature = "gcal",
     feature = "carddav",
     feature = "gmail",
     feature = "imap",
@@ -176,6 +184,9 @@ io_pim::pim_backend! {
         /// vdir, a home of contacts and calendars.
         #[cfg(feature = "vdir")]
         Vdir(PimEndpoint<Vdir>: contact calendar),
+        /// Google Calendar, serving calendars alone.
+        #[cfg(feature = "gcal")]
+        Gcal(PimEndpoint<Gcal>: calendar),
         /// CardDAV (RFC 6352), serving contacts alone.
         #[cfg(feature = "carddav")]
         Carddav(PimEndpoint<Carddav>: contact),
@@ -198,6 +209,7 @@ io_pim::pim_backend! {
     feature = "caldav",
     feature = "gpeople",
     feature = "vdir",
+    feature = "gcal",
     feature = "carddav",
     feature = "gmail",
     feature = "imap",
@@ -229,6 +241,8 @@ impl Backend {
             Self::Gpeople(_) => BackendKind::Gpeople,
             #[cfg(feature = "vdir")]
             Self::Vdir(_) => BackendKind::Vdir,
+            #[cfg(feature = "gcal")]
+            Self::Gcal(_) => BackendKind::Gcal,
             #[cfg(feature = "carddav")]
             Self::Carddav(_) => BackendKind::Carddav,
             #[cfg(feature = "maildir")]
@@ -273,6 +287,8 @@ pub enum BackendKind {
     Gpeople,
     /// vdir.
     Vdir,
+    /// Google Calendar.
+    Gcal,
     /// CardDAV.
     Carddav,
     /// Maildir.
@@ -297,6 +313,7 @@ impl BackendKind {
         Self::Caldav,
         Self::Gpeople,
         Self::Vdir,
+        Self::Gcal,
         Self::Carddav,
         Self::Maildir,
         Self::Mbox,
@@ -322,6 +339,8 @@ impl BackendKind {
         Self::Gpeople,
         #[cfg(feature = "vdir")]
         Self::Vdir,
+        #[cfg(feature = "gcal")]
+        Self::Gcal,
         #[cfg(feature = "carddav")]
         Self::Carddav,
         #[cfg(feature = "maildir")]
@@ -346,6 +365,7 @@ impl BackendKind {
             Self::Caldav => "caldav",
             Self::Gpeople => "gpeople",
             Self::Vdir => "vdir",
+            Self::Gcal => "gcal",
             Self::Carddav => "carddav",
             Self::Maildir => "maildir",
             Self::Mbox => "mbox",

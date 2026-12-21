@@ -378,6 +378,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "ical-rs"
+version = "0.7.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "87c99e9e61b28da43ab66a0c676ba4678b3060cd4ba6690e6295f5e0085b6496"
+dependencies = [
+ "jiff",
+ "jiff-tzdb",
+ "memchr",
+ "serde_json",
+]
+
+[[package]]
 name = "icu_collections"
 version = "2.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -547,6 +559,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "io-gcal"
+version = "0.6.0"
+dependencies = [
+ "ical-rs",
+ "io-free",
+ "io-http",
+ "io-net",
+ "io-pim",
+ "jiff",
+ "log",
+ "secrecy",
+ "serde",
+ "serde_json",
+ "url",
+]
+
+[[package]]
 name = "io-gmail"
 version = "0.10.0"
 dependencies = [
@@ -622,6 +651,7 @@ dependencies = [
  "base64-codec",
  "blake3",
  "chrono",
+ "ical-rs",
  "io-free",
  "io-http",
  "io-net",
@@ -749,6 +779,7 @@ dependencies = [
  "io-env-std",
  "io-free",
  "io-fs-std",
+ "io-gcal",
  "io-gmail",
  "io-gpeople",
  "io-imap",
