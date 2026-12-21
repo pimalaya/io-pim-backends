@@ -10,7 +10,7 @@ The family's bindings as one enum of io-pim endpoints.
 
 ### Requirement: One variant per binding, behind its feature
 
-`Backend` SHALL hold one variant per binding (`Imap`, `Jmap`, `Gmail`, `Msgraph`, `Caldav`, `Carddav`, `Maildir`, `Mbox`, `Pimdir`, `Smtp`, `Sieve`), each an io-pim `PimEndpoint` of the binding's configuration, compiled with the feature of the binding's name. Every feature but `pimdir`, `caldav` and `carddav` SHALL be on by default: the default build stays `no_std` and serves mail, where `pimdir` needs std and `carddav` serves contacts alone. A build leaving a binding out SHALL still compile, its variant gone; a build turning no binding on SHALL hold no `Backend`, only `BackendKind`.
+`Backend` SHALL hold one variant per binding (`Imap`, `Jmap`, `Gmail`, `Msgraph`, `Gpeople`, `Caldav`, `Carddav`, `Maildir`, `Mbox`, `Pimdir`, `Smtp`, `Sieve`), each an io-pim `PimEndpoint` of the binding's configuration, compiled with the feature of the binding's name. Every feature but `pimdir`, `gpeople`, `caldav` and `carddav` SHALL be on by default: the default build stays `no_std` and serves mail, where `pimdir` needs std and `carddav` serves contacts alone. A build leaving a binding out SHALL still compile, its variant gone; a build turning no binding on SHALL hold no `Backend`, only `BackendKind`.
 
 #### Scenario: A build with IMAP alone
 - GIVEN the crate built with `--no-default-features --features imap`
@@ -26,9 +26,9 @@ The family's bindings as one enum of io-pim endpoints.
 - WHEN envelopes are listed
 - THEN IMAP serves the list and no ManageSieve session opens
 
-### Requirement: The CardDAV backend serves contacts alone, the CalDAV one calendars
+### Requirement: CardDAV and People serve contacts alone, CalDAV calendars
 
-`Backend::Carddav` SHALL hold a `PimEndpoint<CarddavPimConfig>` (io-webdav's `pim::carddav`), its variant delegating the contact capabilities alone. It needs a random source of its host beside the network, to name the cards it adds. `Backend::Caldav` SHALL hold a `PimEndpoint<CaldavPimConfig>` (io-webdav's `pim::caldav`) and delegate the calendar capabilities alone, asking its host the same.
+`Backend::Carddav` SHALL hold a `PimEndpoint<CarddavPimConfig>` (io-webdav's `pim::carddav`), its variant delegating the contact capabilities alone. It needs a random source of its host beside the network, to name the cards it adds. `Backend::Caldav` SHALL hold a `PimEndpoint<CaldavPimConfig>` (io-webdav's `pim::caldav`) and delegate the calendar capabilities alone, asking its host the same. `Backend::Gpeople` SHALL hold a `PimEndpoint<GpeoplePimConfig>` (io-gpeople's `pim`) and delegate the contact capabilities alone.
 
 #### Scenario: Mail beside contacts
 - GIVEN backends CardDAV then IMAP

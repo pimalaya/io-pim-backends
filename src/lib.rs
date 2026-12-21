@@ -3,6 +3,7 @@
 #![cfg_attr(
     not(any(
         feature = "caldav",
+        feature = "gpeople",
         feature = "carddav",
         feature = "gmail",
         feature = "imap",
@@ -34,7 +35,8 @@
 //! its capabilities on a thread of its own (`spawn_blocking`). It needs
 //! std, so it is not on by default.
 //!
-//! The CalDAV backend serves calendars alone, and is not on by default.
+//! The CalDAV backend serves calendars alone, the People one contacts, and
+//! neither is on by default.
 //!
 //! The CardDAV backend serves the address books and the cards of an
 //! account and no mail. It is not on by default, an application of mail
@@ -50,6 +52,7 @@ use core::{error::Error, fmt, str::FromStr};
 
 #[cfg(any(
     feature = "caldav",
+    feature = "gpeople",
     feature = "carddav",
     feature = "gmail",
     feature = "imap",
@@ -64,6 +67,7 @@ use core::{error::Error, fmt, str::FromStr};
 use io_pim::endpoint::PimEndpoint;
 #[cfg(not(all(
     feature = "caldav",
+    feature = "gpeople",
     feature = "carddav",
     feature = "gmail",
     feature = "imap",
@@ -81,6 +85,10 @@ use io_pim::endpoint::PimNone;
 type Caldav = io_webdav::pim::caldav::CaldavPimConfig;
 #[cfg(not(feature = "caldav"))]
 type Caldav = PimNone;
+#[cfg(feature = "gpeople")]
+type Gpeople = io_gpeople::pim::GpeoplePimConfig;
+#[cfg(not(feature = "gpeople"))]
+type Gpeople = PimNone;
 #[cfg(feature = "carddav")]
 type Carddav = io_webdav::pim::carddav::CarddavPimConfig;
 #[cfg(not(feature = "carddav"))]
@@ -124,6 +132,7 @@ type Smtp = PimNone;
 
 #[cfg(any(
     feature = "caldav",
+    feature = "gpeople",
     feature = "carddav",
     feature = "gmail",
     feature = "imap",
@@ -156,6 +165,9 @@ io_pim::pim_backend! {
         /// CalDAV (RFC 4791), serving calendars alone.
         #[cfg(feature = "caldav")]
         Caldav(PimEndpoint<Caldav>: calendar),
+        /// Google People, serving contacts alone.
+        #[cfg(feature = "gpeople")]
+        Gpeople(PimEndpoint<Gpeople>: contact),
         /// CardDAV (RFC 6352), serving contacts alone.
         #[cfg(feature = "carddav")]
         Carddav(PimEndpoint<Carddav>: contact),
@@ -176,6 +188,7 @@ io_pim::pim_backend! {
 
 #[cfg(any(
     feature = "caldav",
+    feature = "gpeople",
     feature = "carddav",
     feature = "gmail",
     feature = "imap",
@@ -203,6 +216,8 @@ impl Backend {
             Self::Msgraph(_) => BackendKind::Msgraph,
             #[cfg(feature = "caldav")]
             Self::Caldav(_) => BackendKind::Caldav,
+            #[cfg(feature = "gpeople")]
+            Self::Gpeople(_) => BackendKind::Gpeople,
             #[cfg(feature = "carddav")]
             Self::Carddav(_) => BackendKind::Carddav,
             #[cfg(feature = "maildir")]
@@ -243,6 +258,8 @@ pub enum BackendKind {
     Msgraph,
     /// CalDAV.
     Caldav,
+    /// Google People.
+    Gpeople,
     /// CardDAV.
     Carddav,
     /// Maildir.
@@ -265,6 +282,7 @@ impl BackendKind {
         Self::Gmail,
         Self::Msgraph,
         Self::Caldav,
+        Self::Gpeople,
         Self::Carddav,
         Self::Maildir,
         Self::Mbox,
@@ -286,6 +304,8 @@ impl BackendKind {
         Self::Msgraph,
         #[cfg(feature = "caldav")]
         Self::Caldav,
+        #[cfg(feature = "gpeople")]
+        Self::Gpeople,
         #[cfg(feature = "carddav")]
         Self::Carddav,
         #[cfg(feature = "maildir")]
@@ -308,6 +328,7 @@ impl BackendKind {
             Self::Gmail => "gmail",
             Self::Msgraph => "msgraph",
             Self::Caldav => "caldav",
+            Self::Gpeople => "gpeople",
             Self::Carddav => "carddav",
             Self::Maildir => "maildir",
             Self::Mbox => "mbox",

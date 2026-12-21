@@ -566,6 +566,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "io-gpeople"
+version = "0.9.1"
+dependencies = [
+ "base64-codec",
+ "io-free",
+ "io-http",
+ "io-net",
+ "io-pim",
+ "log",
+ "secrecy",
+ "serde",
+ "serde_json",
+ "url",
+ "vcard-rs",
+]
+
+[[package]]
 name = "io-http"
 version = "0.9.0"
 dependencies = [
@@ -733,6 +750,7 @@ dependencies = [
  "io-free",
  "io-fs-std",
  "io-gmail",
+ "io-gpeople",
  "io-imap",
  "io-jmap",
  "io-maildir",
@@ -1680,6 +1698,15 @@ name = "utf_types"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3a3b425286980a367278453f3b6d28cdcb134b574e5a35824a6ff5eebad50bb6"
+
+[[package]]
+name = "vcard-rs"
+version = "0.6.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7e0bf98fed3a46522c7893facb4f2b133945e829f4965a2afecb0207b255eaee"
+dependencies = [
+ "memchr",
+]
 
 [[package]]
 name = "vcpkg"
