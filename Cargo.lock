@@ -230,7 +230,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -533,7 +533,7 @@ dependencies = [
 [[package]]
 name = "io-gmail"
 version = "0.10.0"
-source = "git+https://github.com/pimalaya/io-gmail?branch=coroutine-v2#757dcd6822c03d6ab03b804edee9383d52ecbbd4"
+source = "git+https://github.com/pimalaya/io-gmail?branch=coroutine-v2#a1d5df3b4e7565cbbfed5470edee133f99f79e1d"
 dependencies = [
  "base64-codec",
  "chrono",
@@ -569,7 +569,7 @@ dependencies = [
 [[package]]
 name = "io-imap"
 version = "0.12.0"
-source = "git+https://github.com/pimalaya/io-imap?branch=coroutine-v2#09c025e3f5f9dbfa63cb8db44cda7ab009c69d67"
+source = "git+https://github.com/pimalaya/io-imap?branch=coroutine-v2#566ad7112ac1c0ffa3c60a6b1930512c3948bf4e"
 dependencies = [
  "base64-codec",
  "chrono",
@@ -588,7 +588,7 @@ dependencies = [
 [[package]]
 name = "io-jmap"
 version = "0.11.1"
-source = "git+https://github.com/pimalaya/io-jmap?branch=coroutine-v2#3629aa49bf82f067a95e2e995eecc6208b24b698"
+source = "git+https://github.com/pimalaya/io-jmap?branch=coroutine-v2#05fae7a6251b24170e0f6c802732174dd8f08f9e"
 dependencies = [
  "base64-codec",
  "chrono",
@@ -606,7 +606,7 @@ dependencies = [
 [[package]]
 name = "io-maildir"
 version = "0.5.0"
-source = "git+https://github.com/pimalaya/io-maildir?branch=coroutine-v2#87eefc3b4c7ab9e5e43281027eb04060be2ffc50"
+source = "git+https://github.com/pimalaya/io-maildir?branch=coroutine-v2#75ba01990afb01e1c553745b7ab600ed7b4345f8"
 dependencies = [
  "io-env",
  "io-free",
@@ -621,7 +621,7 @@ dependencies = [
 [[package]]
 name = "io-managesieve"
 version = "0.6.0"
-source = "git+https://github.com/pimalaya/io-managesieve?branch=coroutine-v2#fdc0bd86eb2da44e2140e043a021e88159c69a7b"
+source = "git+https://github.com/pimalaya/io-managesieve?branch=coroutine-v2#65fc7beae847161c26633e6482c79fbf4e0b01f3"
 dependencies = [
  "base64",
  "io-free",
@@ -636,7 +636,7 @@ dependencies = [
 [[package]]
 name = "io-mbox"
 version = "0.2.0"
-source = "git+https://github.com/pimalaya/io-mbox?branch=coroutine-v2#7c67925f25fbb14f53b53952b11521c085f4d09f"
+source = "git+https://github.com/pimalaya/io-mbox?branch=coroutine-v2#ded77a9fba9e7e9f2939cceb9a8853226cd676b4"
 dependencies = [
  "io-free",
  "io-fs",
@@ -654,7 +654,7 @@ dependencies = [
 [[package]]
 name = "io-msgraph"
 version = "0.11.1"
-source = "git+https://github.com/pimalaya/io-msgraph?branch=coroutine-v2#32de478dc9cca54c3e5d0dadafbb8ffff1d75385"
+source = "git+https://github.com/pimalaya/io-msgraph?branch=coroutine-v2#a79811daffd550d6d4abdb64ce8b0625028bcb11"
 dependencies = [
  "base64-codec",
  "chrono",
@@ -706,7 +706,7 @@ dependencies = [
 [[package]]
 name = "io-pim"
 version = "0.1.0"
-source = "git+https://github.com/pimalaya/io-pim?branch=master#8175b8030a90e78c188bce6152b80e8b25f81bc1"
+source = "git+https://github.com/pimalaya/io-pim?branch=master#eed13e7b2fdeff9f4229deafa68a3a7cdf40fff4"
 dependencies = [
  "chrono",
  "io-free",
@@ -747,7 +747,7 @@ dependencies = [
 [[package]]
 name = "io-pimdir"
 version = "1.0.0"
-source = "git+https://github.com/pimalaya/io-pimdir?branch=master#1bc723d3432e217728a52ffe34ea7e0c89a91f06"
+source = "git+https://github.com/pimalaya/io-pimdir?branch=master#5e159a7aec55c86fc27a6864d8e73de58e4e1778"
 dependencies = [
  "blake3",
  "chrono",
@@ -824,7 +824,7 @@ dependencies = [
 [[package]]
 name = "io-smtp"
 version = "0.10.0"
-source = "git+https://github.com/pimalaya/io-smtp?branch=coroutine-v2#123359bf606874dfdfc8962a1bd32169917076da"
+source = "git+https://github.com/pimalaya/io-smtp?branch=coroutine-v2#00394588f22efcc45e87aa1b3ebb4e408875e61a"
 dependencies = [
  "base64-codec",
  "bounded-static",
@@ -1228,7 +1228,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -1285,7 +1285,7 @@ dependencies = [
  "security-framework",
  "security-framework-sys",
  "webpki-root-certs",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -1533,7 +1533,7 @@ dependencies = [
  "getrandom 0.4.4",
  "once_cell",
  "rustix",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -1679,7 +1679,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
