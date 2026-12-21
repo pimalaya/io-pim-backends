@@ -154,7 +154,7 @@ io_pim::pim_backend! {
         Mbox(PimEndpoint<Mbox>),
         /// A pimdir store, blocking inside its futures.
         #[cfg(feature = "pimdir")]
-        Pimdir(PimEndpoint<Pimdir>),
+        Pimdir(PimEndpoint<Pimdir>: mail contact calendar),
         /// ManageSieve (RFC 5804), serving no capability.
         #[cfg(feature = "sieve")]
         Sieve(PimEndpoint<Sieve>),

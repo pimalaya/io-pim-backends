@@ -37,7 +37,7 @@ The family's bindings as one enum of io-pim endpoints.
 
 ### Requirement: The pimdir backend blocks
 
-`Backend::Pimdir` SHALL hold a `PimEndpoint<PimdirPimConfig>` (io-pimdir's `client::pim`, features `client` and `pim`), a local store read and written through SQLite and the filesystem. Its capabilities SHALL block inside their futures: an async application runs them on a thread of its own (`spawn_blocking`).
+`Backend::Pimdir` SHALL hold a `PimEndpoint<PimdirPimConfig>` (io-pimdir's `client::pim`, features `client` and `pim`; the application asks io-pimdir for the domains it serves, `mail`, `contact` or `calendar`, a domain left out being refused), a local store read and written through SQLite and the filesystem. Its capabilities SHALL block inside their futures: an async application runs them on a thread of its own (`spawn_blocking`).
 
 #### Scenario: A default build
 - GIVEN the crate built with its default features

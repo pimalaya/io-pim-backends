@@ -36,7 +36,7 @@ io-mbox = { version = "0.2", default-features = false, features = ["std"] }
 io-net = { version = "0.1", default-features = false }
 io-net-std = { version = "0.1", default-features = false, features = ["rustls-ring"] }
 io-pim = { version = "0.1", default-features = false, features = ["std"] }
-io-pimdir = { version = "1.0.0", default-features = false, features = ["vendored"] }
+io-pimdir = { version = "1.0.0", default-features = false, features = ["mail", "vendored"] }
 io-process-std = { version = "0.1", default-features = false }
 io-random-std = { version = "0.1", default-features = false }
 io-time-std = { version = "0.1", default-features = false }
@@ -54,7 +54,7 @@ io-mbox = { version = "0.2", default-features = false, features = ["pim"], optio
 io-managesieve = { version = "0.6", default-features = false, features = ["pim"], optional = true }
 io-msgraph = { version = "0.11.1", default-features = false, features = ["pim"], optional = true }
 io-pim = { version = "0.1", default-features = false }
-io-pimdir = { version = "1.0.0", default-features = false, features = ["client", "mail", "pim"], optional = true }
+io-pimdir = { version = "1.0.0", default-features = false, features = ["client", "pim"], optional = true }
 io-smtp = { version = "0.10", default-features = false, features = ["pim"], optional = true }
 io-webdav = { version = "0.14", default-features = false, features = ["pim"], optional = true }
 
