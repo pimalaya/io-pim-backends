@@ -158,9 +158,9 @@ io_pim::pim_backend! {
         /// SMTP submission (RFC 5321).
         #[cfg(feature = "smtp")]
         Smtp(PimEndpoint<Smtp>),
-        /// JMAP for Mail (RFC 8621).
+        /// JMAP (RFC 8620).
         #[cfg(feature = "jmap")]
-        Jmap(PimEndpoint<Jmap>),
+        Jmap(PimEndpoint<Jmap>: mail contact),
         /// The Gmail API.
         #[cfg(feature = "gmail")]
         Gmail(PimEndpoint<Gmail>),
