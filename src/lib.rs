@@ -166,7 +166,7 @@ io_pim::pim_backend! {
         Gmail(PimEndpoint<Gmail>),
         /// Microsoft Graph.
         #[cfg(feature = "msgraph")]
-        Msgraph(PimEndpoint<Msgraph>),
+        Msgraph(PimEndpoint<Msgraph>: mail contact),
         /// CalDAV (RFC 4791), serving calendars alone.
         #[cfg(feature = "caldav")]
         Caldav(PimEndpoint<Caldav>: calendar),
