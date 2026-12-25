@@ -638,7 +638,7 @@ dependencies = [
 [[package]]
 name = "io-imap"
 version = "0.12.0"
-source = "git+https://github.com/pimalaya/io-imap?branch=coroutine-v2#6be05d0b8dccd192d408cd7f2672897ffa90a14c"
+source = "git+https://github.com/pimalaya/io-imap?branch=coroutine-v2#fd042d7259665954ad6563e536fa5cc4510a237d"
 dependencies = [
  "base64-codec",
  "chrono",
@@ -693,7 +693,7 @@ dependencies = [
 [[package]]
 name = "io-managesieve"
 version = "0.6.0"
-source = "git+https://github.com/pimalaya/io-managesieve?branch=coroutine-v2#5130be3e74bc13bcbbdbbf7643896a8aeecf5b7b"
+source = "git+https://github.com/pimalaya/io-managesieve?branch=coroutine-v2#3515a6f88cf085dba6e0a6c9adee497ca558bc08"
 dependencies = [
  "base64",
  "io-free",
@@ -827,7 +827,7 @@ dependencies = [
 [[package]]
 name = "io-pimdir"
 version = "1.0.0"
-source = "git+https://github.com/pimalaya/io-pimdir?branch=coroutine-v2#b3e93cb83486ef7a055b2d54dfc525b7ee101810"
+source = "git+https://github.com/pimalaya/io-pimdir?branch=coroutine-v2#06e1ad5c9194f2b7ea3a07683a3cf6f77b0edbda"
 dependencies = [
  "blake3",
  "chrono",
@@ -904,7 +904,7 @@ dependencies = [
 [[package]]
 name = "io-smtp"
 version = "0.10.0"
-source = "git+https://github.com/pimalaya/io-smtp?branch=coroutine-v2#c58cad48994a7da2e4c00df46896195c9beda6a0"
+source = "git+https://github.com/pimalaya/io-smtp?branch=coroutine-v2#2969c68c748a60866e69577fb3c3202af5922e4b"
 dependencies = [
  "base64-codec",
  "bounded-static",
