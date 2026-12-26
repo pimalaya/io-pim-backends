@@ -566,7 +566,7 @@ dependencies = [
 [[package]]
 name = "io-gcal"
 version = "0.6.0"
-source = "git+https://github.com/pimalaya/io-gcal?branch=coroutine-v2#84b825061521e3f7cfa40d3b3123a12188f61849"
+source = "git+https://github.com/pimalaya/io-gcal?branch=coroutine-v2#0c0c2eecf75998a5d289ab531357a0dea63d631e"
 dependencies = [
  "ical-rs",
  "io-free",
@@ -708,7 +708,7 @@ dependencies = [
 [[package]]
 name = "io-mbox"
 version = "0.2.0"
-source = "git+https://github.com/pimalaya/io-mbox?branch=coroutine-v2#7f8c22805a12c6959d7ec6064c84bfb11a53d13b"
+source = "git+https://github.com/pimalaya/io-mbox?branch=coroutine-v2#7ffc97af9339a49cb9b528ce0385f6c041f3c1b9"
 dependencies = [
  "io-free",
  "io-fs",
